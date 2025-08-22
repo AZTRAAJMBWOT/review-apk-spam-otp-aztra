@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REVIEW SPAM OTP AZTRA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a, #1a0a0a);
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.2);
+        }
+
+        .input-group {
+            margin-bottom: 30px;
+        }
+
+        .input-label {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #444;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #0066ff;
+            box-shadow: 0 0 10px rgba(0, 102, 255, 0.3);
+        }
+
+        .start-btn {
+            width: 100%;
+            padding: 15px;
+            background: #0066ff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .start-btn:hover {
+            background: #0052cc;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 102, 255, 0.4);
+        }
+
+        .status-box {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .status-title {
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #ff4444;
+        }
+
+        .status-item {
+            font-size: 12px;
+            color: #00ff00;
+            margin-bottom: 5px;
+            padding: 5px;
+            background: rgba(0, 255, 0, 0.1);
+            border-radius: 3px;
+        }
+
+        .warning {
+            text-align: center;
+            font-size: 14px;
+            color: #ff6666;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: rgba(255, 0, 0, 0.1);
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="warning">
+            ⚠REVIEW SPAMM OTP AZTRAA⚠
+            (ga berfungsi cuma review)
+        </div>
+        
+        <div class="input-group">
+            <label class="input-label">Masukan nomor target, exm : 08xxxx</label>
+            <input type="tel" class="input-field" id="targetNumber" placeholder="08xxxxxxxxxx" maxlength="15">
+        </div>
+        
+        <div class="input-group">
+            <label class="input-label">Masukan jumlah spam</label>
+            <input type="number" class="input-field" id="spamCount" placeholder="100" max="1000">
+        </div>
+        
+        <button class="start-btn" onclick="startSimulation()">START SPAM💥</button>
+        
+        <div class="status-box">
+            <div class="status-title">STATUS SPAM </div>
+            <div id="statusLog"></div>
+        </div>
+    </div>
+
+    <script>
+        function startSimulation() {
+            const target = document.getElementById('targetNumber').value;
+            const count = parseInt(document.getElementById('spamCount').value);
+            const statusLog = document.getElementById('statusLog');
+            
+            if (!target || !count || count <= 0 || count > 1000) {
+                alert('Masukkan data yang valid!');
+                return;
+            }
+            
+            statusLog.innerHTML = '';
+            
+            let current = 0;
+            const interval = setInterval(() => {
+                if (current >= count) {
+                    clearInterval(interval);
+                    statusLog.innerHTML += `<div class="status-item">✅ SPAM OTP BERHASIL DIKIRIMKAN KE ${target}</div>`;
+                    return;
+                }
+                
+                current++;
+                statusLog.innerHTML += `<div class="status-item">${current}. PINJAMAN ONLINE TELAH MEMINTA OTP KE ${target}</div>`;
+                statusLog.scrollTop = statusLog.scrollHeight;
+            }, 500);
+        }
+    </script>
+</body>
+</html>
